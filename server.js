@@ -6,20 +6,25 @@ const cors = require("cors");
 
 const app = express();
 
-// Middleware
+// ✅ Middleware
 app.use(cors());
 app.use(express.json());
 
-// Routes
+// ✅ Home route (for testing)
+app.get("/", (req, res) => {
+  res.send("🚀 Productivity Backend Running");
+});
+
+// ✅ Routes
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/tasks", require("./routes/taskRoutes"));
 
-// MongoDB connection
+// ✅ MongoDB connection
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("MongoDB Connected"))
   .catch(err => console.log(err));
 
-// ✅ ONLY ONE LISTEN
+// ✅ Server start
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
